@@ -5,24 +5,38 @@
 
 ---
 
-## 📚 문서 목차
+## 📚 공식 기술 문서 (PDF 다운로드 & 바로보기)
+
+> [!TIP]
+> 모든 문서는 인쇄 및 가독성에 최적화된 **PDF 문서**로 제공됩니다. 필요에 따라 개별 PDF 또는 종합 완본 매뉴얼을 다운로드하실 수 있습니다.
+
+### 🌟 종합 완본
+- 📕 **[ssak 종합 기술 매뉴얼 완본 (Complete Manual PDF)](ssak_complete_manual.pdf)**: 모든 아키텍처, 기능, 운영, API 가이드가 통합된 종합 기술 문서 (A4 인쇄용)
+- 🎬 **[3분 서비스 소개 및 전체 기능 시연 영상 (MP4)](ssak_overview.mp4)**: 전 메뉴 기능과 CRU 실무 동작 1080p FHD 시연 영상
 
 ### 1. 사용자 및 기능 가이드
-- **[🎬 3분 서비스 소개 및 전체 기능 시연 영상 (MP4)](ssak_overview.mp4)**: 3분 동안 전 메뉴 기능과 CRU 실무 동작을 설명하는 1080p 시연 영상
-- **[기능 및 화면 가이드 (Features & Screenshots)](features.md)**: 모든 14개 메뉴별 실제 구동 화면 캡처 및 세부 CRU 기능 소개
-- **[사용자 가이드 (User Guide)](user-guide.md)**: 비주얼 워크플로 작성, 노드 카탈로그, 실행 모니터링 및 재시도 방법
+- 📄 **[기능 및 화면 가이드 (PDF)](ssak_features_guide.pdf)** (`docs/ssak_features_guide.pdf`) · [MD](features.md)
+  - 14개 전체 메뉴별 실제 구동 화면 캡처 및 세부 CRU 기능 명세
+- 📄 **[사용자 실무 가이드 (PDF)](ssak_user_guide.pdf)** (`docs/ssak_user_guide.pdf`) · [MD](user-guide.md)
+  - 비주얼 워크플로 작성, 노드 카탈로그, 실행 모니터링 및 재시도 방법
 
 ### 2. 아키텍처 및 시스템 설계
-- **[실행 아키텍처 (Architecture)](architecture.md)**: 트랜잭셔널 아웃박스, 노드 생명주기, 분산 리스 및 내구 타이머 불변 조건
-- **[데이터베이스 ERD (ERD)](erd.md)**: PostgreSQL 스키마 및 테이블 관계도
+- 📄 **[실행 아키텍처 및 불변 조건 (PDF)](ssak_architecture.pdf)** (`docs/ssak_architecture.pdf`) · [MD](architecture.md)
+  - 트랜잭셔널 아웃박스, 노드 생명주기, 분산 리스 및 내구 타이머 불변 조건
+- 📄 **[데이터베이스 ERD (Markdown)](erd.md)**
+  - PostgreSQL 스키마 및 테이블 관계도
 
 ### 3. 관리자 및 운영 가이드
-- **[관리자 운영 가이드 (Admin Guide)](admin-guide.md)**: 4대 환경변수 부트스트랩, Keycloak OIDC SSO 연동, RBAC 권한, 불변 감사 로그
-- **[시스템 상태 및 지표 (System Status)](admin-guide.md#5-시스템-상태-진단-및-성능-지표)**: PostgreSQL 큐 적체량 및 프로메테우스 지표 모니터링
+- 📄 **[관리자 운영 가이드 (PDF)](ssak_admin_guide.pdf)** (`docs/ssak_admin_guide.pdf`) · [MD](admin-guide.md)
+  - 4대 환경변수 부트스트랩, Keycloak OIDC SSO 연동, RBAC 권한, 불변 감사 로그
+- 📄 **[시스템 상태 및 지표 진단](admin-guide.md#5-시스템-상태-진단-및-성능-지표)**
+  - PostgreSQL 큐 적체량 및 프로메테우스 지표 모니터링
 
 ### 4. API & AI / MCP 연동
-- **[API & MCP 연동 가이드 (API & MCP Guide)](api-guide.md)**: REST API 계약, SSE 실시간 스트림, Model Context Protocol(MCP) 도구 연동
-- **[MCP 상세 규격 (MCP Specification)](mcp.md)**: JSON-RPC 기반 AI 에이전트 도구 호출 규격
+- 📄 **[API & MCP 연동 가이드 (PDF)](ssak_api_guide.pdf)** (`docs/ssak_api_guide.pdf`) · [MD](api-guide.md)
+  - REST API 계약, SSE 실시간 스트림, Model Context Protocol(MCP) 도구 연동
+- 📄 **[MCP 상세 규격 (Markdown)](mcp.md)**
+  - JSON-RPC 기반 AI 에이전트 도구 호출 규격
 
 ---
 

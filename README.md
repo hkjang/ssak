@@ -146,18 +146,19 @@ make image-archive VERSION=0.1.0
 
 ---
 
-## 📖 문서 가이드
+## 📖 공식 기술 문서 (PDF)
 
-| 문서명 | 설명 | 바로가기 |
+| 문서명 | 설명 | PDF 다운로드 / 바로보기 |
 | :--- | :--- | :--- |
-| **🌐 웹 쇼케이스** | 인터랙티브 깃허브 홍보 및 기능 둘러보기 웹페이지 | [docs/index.html](docs/index.html) |
-| **📚 문서 허브** | 전체 공식 기술 문서 목차 및 시작 가이드 | [docs/README.md](docs/README.md) |
-| **📸 기능 및 화면 가이드** | 14개 전체 메뉴별 캡처 스크린샷과 CRU 동작 가이드 | [docs/features.md](docs/features.md) |
-| **👤 사용자 가이드** | 노드 카탈로그, 캔버스 단축키, 실행 모니터링 및 재시도 | [docs/user-guide.md](docs/user-guide.md) |
-| **🛠️ 관리자 가이드** | Keycloak OIDC 연동, RBAC 역할, 보안 정책, 시스템 진단 | [docs/admin-guide.md](docs/admin-guide.md) |
-| **🔌 API & MCP 가이드** | REST API 명세, SSE 실시간 스트림, AI MCP JSON-RPC | [docs/api-guide.md](docs/api-guide.md) |
-| **🏗️ 실행 아키텍처** | 결함 감내 불변 조건 및 상태 전이 모델 | [docs/architecture.md](docs/architecture.md) |
-| **🗄️ 데이터베이스 ERD** | PostgreSQL 테이블 스키마 및 인덱스 설계 | [docs/erd.md](docs/erd.md) |
+| **📕 종합 기술 매뉴얼 완본** | 모든 아키텍처·기능·운영·API 통합 기술 완본 (A4 인쇄용) | [**docs/ssak_complete_manual.pdf**](docs/ssak_complete_manual.pdf) |
+| **🎬 3분 서비스 시연 영상** | 전 메뉴 기능 및 CRU 실무 동작 1080p 시연 영상 | [**docs/ssak_overview.mp4**](docs/ssak_overview.mp4) |
+| **📸 기능 및 화면 가이드** | 14개 전체 메뉴별 캡처 스크린샷과 CRU 동작 가이드 | [**PDF 바로보기**](docs/ssak_features_guide.pdf) · [MD](docs/features.md) |
+| **👤 사용자 실무 가이드** | 노드 카탈로그, 캔버스 단축키, 실행 모니터링 및 재시도 | [**PDF 바로보기**](docs/ssak_user_guide.pdf) · [MD](docs/user-guide.md) |
+| **🛠️ 관리자 운영 가이드** | Keycloak OIDC 연동, RBAC 역할, 보안 정책, 시스템 진단 | [**PDF 바로보기**](docs/ssak_admin_guide.pdf) · [MD](docs/admin-guide.md) |
+| **🔌 API & MCP 가이드** | REST API 명세, SSE 실시간 스트림, AI MCP JSON-RPC | [**PDF 바로보기**](docs/ssak_api_guide.pdf) · [MD](docs/api-guide.md) |
+| **🏗️ 실행 아키텍처** | 결함 감내 불변 조건 및 상태 전이 모델 | [**PDF 바로보기**](docs/ssak_architecture.pdf) · [MD](docs/architecture.md) |
+| **🌐 웹 쇼케이스** | 인터랙티브 깃허브 홍보 및 기능 둘러보기 웹페이지 | [**쇼케이스 열기**](docs/index.html) |
+| **📚 문서 허브** | 전체 공식 기술 문서 목차 및 시작 가이드 | [**문서 허브 열기**](docs/README.md) |
 
 ---
 
