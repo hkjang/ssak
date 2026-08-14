@@ -1,0 +1,44 @@
+name: Offline image release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version without the v prefix
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            version="${{ inputs.version }}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+      - name: Build offline image archive
+        run: scripts/release-image.sh "${{ steps.version.outputs.value }}"
+      - name: Inspect saved image
+        run: |
+          gzip -dc "ssak-v${{ steps.version.outputs.value }}.tar.gz" | docker load
+          docker image inspect "ssak:v${{ steps.version.outputs.value }}" >/dev/null
+      - name: Publish GitHub release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.version.outputs.value }}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "ssak $tag" --generate-notes
+          gh release upload "$tag" "ssak-$tag.tar.gz" --clobber

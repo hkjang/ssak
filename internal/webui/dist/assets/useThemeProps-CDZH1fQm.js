@@ -1,0 +1,1 @@
+import{D as e,M as t}from"./Typography-DmVk8u8Y.js";import{g as n}from"./index-BbcaFb4a.js";var r=e();function i(e){let{props:r,name:i,defaultTheme:a,themeId:o}=e,s=t(a);return o&&(s=s[o]||s),n({theme:s,name:i,props:r})}export{r as n,i as t};

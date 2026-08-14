@@ -1,0 +1,12 @@
+.env
+*.tar.gz
+*.log
+bin/
+coverage/
+web/test-results/
+web/playwright-report/
+web/node_modules
+web/dist/
+*.tsbuildinfo
+.idea/
+.vscode/
