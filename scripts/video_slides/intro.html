@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>ssak Intro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #0b4a43 0%, #052622 100%);
+      color: #fff;
+      font-family: 'Pretendard', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .badge {
+      background: rgba(255, 159, 87, 0.15);
+      border: 1px solid #ff9f57;
+      color: #ff9f57;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: #ff9f57;
+      color: #15302d;
+      font-size: 38px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(255, 159, 87, 0.4);
+    }
+    .logo-text {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+    .tagline {
+      font-size: 32px;
+      font-weight: 800;
+      color: #e8f4f2;
+      margin-bottom: 16px;
+    }
+    .desc {
+      font-size: 20px;
+      color: #9cc5bf;
+      max-width: 860px;
+      line-height: 1.6;
+    }
+    .pillars {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .pillar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #dcebe8;
+    }
+    .pillar span {
+      color: #ff9f57;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="badge">✦ 엔터프라이즈 내구성 자동화 플로우 서비스</div>
+  <div class="logo-wrap">
+    <div class="logo-icon">S</div>
+    <div class="logo-text">ssak</div>
+  </div>
+  <div class="tagline">장애에도 멈추지 않는 Durable Workflow Automation</div>
+  <div class="desc">
+    PostgreSQL 단일 데이터베이스 기반 · 4개 환경변수 오프라인 완전 기동<br>
+    트랜잭셔널 아웃박스 · 분산 작업 리스 · 내구 타이머 보장
+  </div>
+  <div class="pillars">
+    <div class="pillar"><span>📦</span> Transactional Outbox</div>
+    <div class="pillar"><span>🔒</span> Distributed Lease Workers</div>
+    <div class="pillar"><span>⏱</span> Durable Timers</div>
+    <div class="pillar"><span>🤖</span> AI & MCP Integration</div>
+  </div>
+</body>
+</html>

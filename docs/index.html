@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ssak · 엔터프라이즈 내구성 자동화 플로우 플랫폼</title>
+  <meta name="description" content="ssak은 Go와 React로 구축된 사내망용 내구성 자동화 플로우(Durable Workflow) 서비스입니다. 트랜잭셔널 아웃박스, 작업 리스, 내구 타이머로 무중단 장애 복구를 보장합니다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b6b61;
+      --primary-dark: #083f3a;
+      --primary-light: #158b7f;
+      --accent: #ff9f57;
+      --accent-hover: #f38a3a;
+      --bg-dark: #062623;
+      --bg-surface: #0a332f;
+      --bg-card: rgba(16, 61, 56, 0.7);
+      --bg-light: #f5f9f8;
+      --text-main: #e8f4f2;
+      --text-muted: #9dc5bf;
+      --text-dark: #122825;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-focus: rgba(255, 159, 87, 0.5);
+      --shadow-card: 0 16px 40px rgba(2, 20, 18, 0.4);
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 38, 35, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      color: #173d38;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(255, 159, 87, 0.35);
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #fff;
+    }
+    .btn-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.2s;
+    }
+    .btn-header:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 90px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 159, 87, 0.12);
+      border: 1px solid rgba(255, 159, 87, 0.3);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .hero-h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -1.5px;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      color: #ffffff;
+    }
+    .hero-h1 span {
+      color: var(--accent);
+    }
+    .hero-desc {
+      font-size: 19px;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #173d38;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(255, 159, 87, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 159, 87, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Main Showcase Preview */
+    .hero-preview {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .hero-preview img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Key Value Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 40px 0 60px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .stat-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .stat-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-focus);
+    }
+    .stat-number {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Feature Tabs Section */
+    .section {
+      padding: 80px 0;
+    }
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-subtitle {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: #fff;
+    }
+
+    /* Interactive Showcase Gallery */
+    .showcase-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #173d38;
+      border-color: var(--accent);
+    }
+
+    .showcase-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .showcase-content.active {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: center;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .showcase-img-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .showcase-img-box img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+    .showcase-text-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .showcase-text-box h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .showcase-text-box p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-list li {
+      font-size: 14px;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Core Architecture Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      transition: all 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-focus);
+      transform: translateY(-4px);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 159, 87, 0.15);
+      color: var(--accent);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Code Quickstart Box */
+    .quickstart-box {
+      background: #041b18;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+      margin-top: 30px;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .code-block {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #a8ecd8;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #173d38;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 48px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-h1 { font-size: 36px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .showcase-content.active { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">S</div>
+        <span class="brand-title">ssak</span>
+        <span class="brand-badge">v0.1.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">주요 기능</a>
+        <a href="#showcase">화면 둘러보기</a>
+        <a href="#architecture">아키텍처</a>
+        <a href="#quickstart">빠른 시작</a>
+        <a href="https://github.com/hkjang/ssak" target="_blank">GitHub</a>
+      </nav>
+      <a href="./README.md" class="btn-header">문서 보기</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-tag">
+      <span>✦</span> 엔터프라이즈 내구성 자동화 플랫폼
+    </div>
+    <h1 class="hero-h1">
+      장애에도 멈추지 않는<br><span>Durable Workflow Automation</span>
+    </h1>
+    <p class="hero-desc">
+      <code>ssak</code>은 Go와 React로 구축된 사내망용 내구성 워크플로 엔진입니다.<br>
+      PostgreSQL 트랜잭셔널 아웃박스, 분산 작업 리스, 내구 타이머로 프로세스 재시작 뒤에도 실행을 안전하게 이어갑니다.
+    </p>
+    <div class="hero-actions">
+      <a href="./ssak_overview.mp4" class="btn-primary" target="_blank">
+        <span>🎬</span> 3분 소개 영상 보기 (MP4)
+      </a>
+      <a href="#quickstart" class="btn-secondary">
+        <span>▶</span> 빠른 시작 가이드
+      </a>
+      <a href="https://github.com/hkjang/ssak" target="_blank" class="btn-secondary">
+        GitHub 리포지토리
+      </a>
+    </div>
+
+    <div class="hero-preview">
+      <img src="./screenshots/02_dashboard.png" alt="ssak 메인 대시보드 화면" id="hero-img">
+    </div>
+  </section>
+
+  <!-- Statistics Bar -->
+  <section class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number">4 EA</div>
+        <div class="stat-label">필수 환경변수만으로 완전 기동</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">PostgreSQL 기반 단일 오프라인 배포</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">256K</div>
+        <div class="stat-label">최대 토큰 지원 AI & MCP 연동</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">AES-256</div>
+        <div class="stat-label">GCM 봉투 암호화 자격증명 저장</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Showcase Gallery -->
+  <section class="section container" id="showcase">
+    <div class="section-title-wrap">
+      <div class="section-subtitle">Visual Tour</div>
+      <h2 class="section-title">모든 메뉴와 강력한 기능</h2>
+    </div>
+
+    <div class="showcase-tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-editor', this)">워크플로 캔버스</button>
+      <button class="tab-btn" onclick="switchTab('tab-exec', this)">실행 모니터링</button>
+      <button class="tab-btn" onclick="switchTab('tab-cred', this)">암호화 자격증명</button>
+      <button class="tab-btn" onclick="switchTab('tab-ai', this)">AI 플레이그라운드</button>
+      <button class="tab-btn" onclick="switchTab('tab-keys', this)">API 키 & 보안</button>
+      <button class="tab-btn" onclick="switchTab('tab-admin', this)">관리자 및 OIDC</button>
+      <button class="tab-btn" onclick="switchTab('tab-audit', this)">불변 감사 로그</button>
+    </div>
+
+    <!-- Tab: Editor -->
+    <div class="showcase-content active" id="tab-editor">
+      <div class="showcase-img-box">
+        <img src="./screenshots/04_workflow_editor.png" alt="비주얼 워크플로 편집기">
+      </div>
+      <div class="showcase-text-box">
+        <h3>비주얼 워크플로 캔버스</h3>
+        <p>React Flow 기반 드래그 앤 드롭으로 트리거, 변환, 조건 분기, HTTP 액션 노드를 연결합니다.</p>
+        <ul class="feature-list">
+          <li>11개 내장 노드 카탈로그 팔레트</li>
+          <li>사이클 및 포트 스키마 실시간 검증</li>
+          <li>Optimistic Lock (ETag) 기반 초안 저장</li>
+          <li>불변(Immutable) 버전 고정 및 게시</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab: Executions -->
+    <div class="showcase-content" id="tab-exec">
+      <div class="showcase-img-box">
+        <img src="./screenshots/06_execution_detail.png" alt="실행 상세 모니터링">
+      </div>
+      <div class="showcase-text-box">
+        <h3>내구성 실행 모니터링</h3>
+        <p>SSE 실시간 스트림으로 노드별 실행 상태, 소요 시간, 워커 임대 현황을 즉시 확인합니다.</p>
+        <ul class="feature-list">
+          <li>노드별 입출력/오류 JSON 뷰어</li>
+          <li>실패 지점부터 이어서 재시도(Replay)</li>
+          <li>트랜잭셔널 아웃박스 기반 보장</li>
+          <li>256KB 초과 페이로드 객체 자동 분리</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab: Credentials -->
+    <div class="showcase-content" id="tab-cred">
+      <div class="showcase-img-box">
+        <img src="./screenshots/08_credentials_list.png" alt="자격증명 관리">
+      </div>
+      <div class="showcase-text-box">
+        <h3>AES-256 자격증명 금고</h3>
+        <p>외부 연동 토큰과 API 키를 봉투 암호화하여 저장하며, 원문 재조회를 철저히 차단합니다.</p>
+        <ul class="feature-list">
+          <li>개인 / 프로젝트 / 조직 공유 범위 분리</li>
+          <li>무중단 키 버전 회전(Rotation) 지원</li>
+          <li>공유 범위 변경 시 승인 워크플로 연동</li>
+          <li>노드 실행 시 컨텍스트 바인딩 주입</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab: AI -->
+    <div class="showcase-content" id="tab-ai">
+      <div class="showcase-img-box">
+        <img src="./screenshots/11_ai_playground.png" alt="AI 플레이그라운드">
+      </div>
+      <div class="showcase-text-box">
+        <h3>AI & MCP 에이전트</h3>
+        <p>OpenAI 호환 API 실시간 스트리밍 채팅과 Model Context Protocol(MCP) JSON-RPC 연동을 지원합니다.</p>
+        <ul class="feature-list">
+          <li>최대 262,144 (256K) 토큰 설정</li>
+          <li>워크플로 내 `ai.chat` 노드 자동화</li>
+          <li>`POST /mcp` Streamable HTTP 엔드포인트</li>
+          <li>AI 에이전트 전용 워크플로 실행 도구</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab: Keys -->
+    <div class="showcase-content" id="tab-keys">
+      <div class="showcase-img-box">
+        <img src="./screenshots/14_api_keys_list.png" alt="개인 API 키 관리">
+      </div>
+      <div class="showcase-text-box">
+        <h3>Scoped API 키 체계</h3>
+        <p>외부 CI/CD 및 스크립트를 위해 최소 권한(Least Privilege) 원칙의 Scoped Key를 발급합니다.</p>
+        <ul class="feature-list">
+          <li>9개 세분화 권한 스코프 선택</li>
+          <li>생성 시 1회만 노출 & 단방향 SHA-256 해시 저장</li>
+          <li>원클릭 즉시 폐기 및 회전</li>
+          <li>최근 사용 시각 추적</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab: Admin -->
+    <div class="showcase-content" id="tab-admin">
+      <div class="showcase-img-box">
+        <img src="./screenshots/16_admin_settings_oidc.png" alt="관리자 설정 및 OIDC">
+      </div>
+      <div class="showcase-text-box">
+        <h3>운영 설정 & Keycloak OIDC</h3>
+        <p>재배포 없이 웹 콘솔에서 OIDC SSO, AI 엔드포인트, 보존 정책을 실시간으로 관리합니다.</p>
+        <ul class="feature-list">
+          <li>Keycloak OIDC Discovery 자동 연동</li>
+          <li>그룹 클레임 기반 관리자 역할 매핑</li>
+          <li>RBAC 사내 사용자 계정 관리</li>
+          <li>팀장 검토 및 승인 정책 제어</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab: Audit -->
+    <div class="showcase-content" id="tab-audit">
+      <div class="showcase-img-box">
+        <img src="./screenshots/21_admin_audit_logs.png" alt="불변 감사 로그">
+      </div>
+      <div class="showcase-text-box">
+        <h3>불변 감사 로그 (Audit Trail)</h3>
+        <p>모든 인증, 워크플로 게시, 키 회전, 권한 변경 이력을 추가 전용 레코드로 영구 기록합니다.</p>
+        <ul class="feature-list">
+          <li>고유 Trace ID 연계 추적</li>
+          <li>작업자, 대상 리소스, 변경 페이로드 보존</li>
+          <li>컴플라이언스 및 보안 감사 대비</li>
+          <li>위변조 불가 단일 트랜잭션 기록</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Core Architecture Pillars -->
+  <section class="section container" id="architecture" style="background: rgba(10, 51, 47, 0.4); border-radius: 20px; padding: 60px 40px;">
+    <div class="section-title-wrap">
+      <div class="section-subtitle">Core Architecture</div>
+      <h2 class="section-title">엔터프라이즈 내구성 3대 원칙</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>Transactional Outbox</h3>
+        <p>노드 실행 완료와 후속 엣지 활성화 이벤트를 동일한 PostgreSQL 트랜잭션에 기록하여 메시지 유실이나 중복 실행을 원천 차단합니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Distributed Lease Workers</h3>
+        <p><code>FOR UPDATE SKIP LOCKED</code> 기반의 작업 임대와 주기적 하트비트 갱신으로 워커 장애 시 다른 인스턴스가 안전하게 작업을 이어받습니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱</div>
+        <h3>Durable Timers</h3>
+        <p>지연 대기, 승인 타임아웃, 외부 웹훅 콜백 만료를 메모리가 아닌 DB 내구 타이머 테이블에 저장하여 서버 재시작 후에도 정확히 재개됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quickstart Section -->
+  <section class="section container" id="quickstart">
+    <div class="section-title-wrap">
+      <div class="section-subtitle">Quickstart</div>
+      <h2 class="section-title">단 30초 만에 시작하기</h2>
+    </div>
+
+    <div class="quickstart-box">
+      <div class="code-header">
+        <span>Docker 컨테이너 1줄 실행 가이드</span>
+        <button class="copy-btn" onclick="copyCode()">명령어 복사</button>
+      </div>
+      <div class="code-block" id="cmd-block">docker run -d --name ssak --restart unless-stopped \
+  -p 8080:8080 \
+  -e POSTGRES_DSN='postgres://ssak:password@postgres.internal:5432/ssak?sslmode=require' \
+  -e BOOTSTRAP_ADMIN='admin' \
+  -e BOOTSTRAP_ADMIN_PASSWORD='replace-with-a-strong-password' \
+  -e ENCRYPTION_KEY='replace-with-at-least-32-random-characters' \
+  ssak:v0.1.0</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 12px;"><strong>ssak</strong> · 엔터프라이즈 내구성 자동화 플로우 플랫폼</p>
+      <p style="font-size: 13px;">
+        <a href="./README.md">문서 허브</a> · 
+        <a href="./features.md">기능 가이드</a> · 
+        <a href="./architecture.md">아키텍처</a> · 
+        <a href="./api-guide.md">API & MCP</a> · 
+        <a href="https://github.com/hkjang/ssak" target="_blank">GitHub Repository</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.showcase-content').forEach(function(item) {
+        item.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+      el.classList.add('active');
+    }
+
+    function copyCode() {
+      const code = document.getElementById('cmd-block').innerText;
+      navigator.clipboard.writeText(code).then(function() {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = '복사 완료!';
+        setTimeout(function() { btn.innerText = '명령어 복사'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
